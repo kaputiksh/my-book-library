@@ -6,617 +6,305 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Моя библиотека</title>
 <style>
-:root {
-  --bg:#211321; --panel:#352238; --text:#fff0fa;
-  --muted:#c9b4c7; --accent:#e58ac1; --border:#654866;
-}
-body.light {
-  --bg:#fff5fa; --panel:#ffffff; --text:#38253a;
-  --muted:#806b80; --accent:#bd5796; --border:#ead5e4;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:Arial,sans-serif; transition:background .2s,color .2s;
-}
-header {
-  display:flex; justify-content:space-between; align-items:center;
-  padding:16px; border-bottom:1px solid var(--border);
-}
-h1 { font-size:22px; margin:0; }
-h2 { font-size:21px; }
-main { max-width:850px; margin:auto; padding:20px; }
-.panel, .book, .chapter {
-  background:var(--panel); border:1px solid var(--border);
-  border-radius:15px; padding:17px; margin:13px 0;
-}
-button {
-  background:var(--accent); color:#241323; border:0;
-  border-radius:10px; padding:11px 15px; margin:4px;
-  font-size:15px; cursor:pointer; font-weight:bold;
-}
-button.secondary { background:var(--border); color:var(--text); }
-button.danger { background:#a94360; color:white; }
-input, textarea {
-  width:100%; padding:12px; margin:7px 0 14px;
-  border:1px solid var(--border); border-radius:9px;
-  background:var(--bg); color:var(--text); font:inherit;
-}
-input[type="file"] { padding:10px; }
-textarea { min-height:180px; resize:vertical; line-height:1.6; }
-label { display:block; color:var(--muted); }
-.muted { color:var(--muted); }
-.cover {
-  width:100%;
-  aspect-ratio:2 / 3;
-  border-radius:10px;
-  overflow:hidden;
-  background:linear-gradient(145deg,#673c69,#c16c9f);
-  display:flex; align-items:center; justify-content:center;
-  text-align:center; font-size:21px; font-weight:bold;
-  color:white; margin-bottom:12px;
-  box-shadow:0 5px 15px #0003;
-}
-.cover img {
-  width:100%; height:100%; object-fit:cover; display:block;
-}
-.book-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
-  gap:14px;
-}
-.book { margin:0; min-width:0; }
-.book h3 { overflow-wrap:anywhere; }
-.book .cover { max-width:100%; }
-.reader-cover {
-  width:min(240px,70%);
-  aspect-ratio:2 / 3;
-  margin:18px auto 25px;
-}
-.reader-cover img { width:100%; height:100%; object-fit:cover; }
-.chapter-text {
-  white-space:pre-wrap; line-height:1.75; overflow-wrap:anywhere;
-}
-.hidden { display:none !important; }
-.top-actions { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
-.small { font-size:13px; }
-.file-hint { font-size:13px; color:var(--muted); margin-top:-8px; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5efff;color:#302344}
+header{padding:22px;text-align:center;background:#8156b5;color:white}
+main{max-width:850px;margin:20px auto;padding:15px}
+button{border:0;border-radius:12px;padding:12px 17px;background:#8156b5;color:white;font-size:15px;cursor:pointer;margin:4px}
+button.secondary{background:#e8dcf5;color:#50366c}
+input,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbb8df;border-radius:10px;font-size:16px}
+textarea{min-height:90px}
+label{font-weight:bold}
+.panel,.book,.reader{background:white;border-radius:16px;padding:18px;margin:15px 0;box-shadow:0 3px 12px #0000000c}
+.hidden{display:none!important}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.book{margin:0;cursor:pointer}
+.cover{width:100%;aspect-ratio:2/3;background:#eee3f8;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8c70a8;text-align:center}
+.cover img{width:100%;height:100%;object-fit:cover}
+.book h3{margin-bottom:5px}
+.small{color:#806f91;font-size:13px}
+#preview{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin:8px 0}
+.reader img{max-width:180px;width:100%;display:block;margin:10px auto}
+.chapter{white-space:pre-wrap;line-height:1.7}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>📚 Моя библиотека</h1>
-  <div class="top-actions">
-    <button class="secondary" id="themeButton" aria-label="Сменить тему">🌙</button>
-  </div>
+<h1>📚 Моя библиотека</h1>
+<p>Книги, истории и новые миры</p>
 </header>
 
 <main>
-  <section id="roleScreen">
-    <div class="panel" style="text-align:center">
-      <h2>Добро пожаловать!</h2>
-      <p class="muted">Выбери, как хочешь войти.</p>
-      <button id="readerRole">📖 Читатель</button>
-      <button id="authorRole">✍️ Автор</button>
-      <div id="codeArea" class="hidden">
-        <p>Введи код автора:</p>
-        <input id="authorCodeInput" type="password" placeholder="Код автора">
-        <button id="codeSubmit">Войти</button>
-        <p id="codeError" class="small" style="color:#e58a9c"></p>
-      </div>
-    </div>
-  </section>
+<section id="start" class="panel">
+<h2>Добро пожаловать!</h2>
+<p>Выбери, как хочешь пользоваться библиотекой:</p>
+<button onclick="showLibrary()">Читать книги</button>
+<button onclick="showAuthorLogin()">Я автор</button>
+</section>
 
-  <section id="libraryScreen" class="hidden">
-    <div class="top-actions">
-      <h2>Книги</h2>
-      <button class="secondary" id="favoritesButton">♡ Избранное</button>
-      <button class="secondary" id="readerBack">Выйти</button>
-    </div>
-    <div id="bookList" class="book-grid"></div>
-  </section>
+<section id="login" class="panel hidden">
+<h2>Вход автора</h2>
+<label>Код автора</label>
+<input id="authorCode" type="password" placeholder="Введи код">
+<button onclick="login()">Войти</button>
+<button class="secondary" onclick="goHome()">Назад</button>
+<p id="loginError" class="small"></p>
+</section>
 
-  <section id="readerScreen" class="hidden">
-    <button class="secondary" id="backToLibrary">← К книгам</button>
-    <div id="readerContent"></div>
-  </section>
+<section id="library" class="hidden">
+<button class="secondary" onclick="goHome()">← На главную</button>
+<h2>📚 Все книги</h2>
+<div id="bookList" class="books"></div>
+<p id="emptyMessage" class="small"></p>
+</section>
 
-  <section id="authorScreen" class="hidden">
-    <div class="top-actions">
-      <h2>Панель автора</h2>
-      <button class="secondary" id="authorExit">Выйти</button>
-    </div>
+<section id="author" class="hidden">
+<button class="secondary" onclick="goHome()">← На главную</button>
+<h2>✍️ Кабинет автора</h2>
+<div class="panel">
+<h3>Добавить новую книгу</h3>
 
-    <div class="panel">
-      <h3>Добавить новую книгу</h3>
+<label>Название книги</label>
+<input id="bookTitle" placeholder="Название">
 
-      <label>Название книги</label>
-      <input id="newBookTitle" placeholder="Название">
+<label>Имя автора</label>
+<input id="bookAuthor" placeholder="Имя автора">
 
-      <label>Описание</label>
-      <textarea id="newBookDescription" placeholder="Краткое описание" style="min-height:90px"></textarea>
+<label>Описание</label>
+<textarea id="bookDescription" placeholder="Расскажи о своей книге"></textarea>
 
-      <label>Фотография для обложки</label>
-      <input id="newBookCoverFile" type="file" accept="image/*">
-      <p class="file-hint">Выбери фотографию из галереи устройства. Лучше использовать вертикальное изображение.</p>
+<label>Фотография для обложки</label>
+<input id="coverFile" type="file" accept="image/*">
 
-      <label>Или надпись на обложке, если фото нет</label>
-      <input id="newBookCover" placeholder="Например, название книги">
+<p class="small">Нажми на поле и выбери фотографию из галереи устройства.</p>
+<img id="preview" class="hidden" alt="Предпросмотр обложки">
 
-      <div id="coverPreview" class="cover hidden" style="max-width:180px">
-        <img id="coverPreviewImage" alt="Предпросмотр обложки">
-      </div>
+<label>Текст книги</label>
+<textarea id="bookText" placeholder="Вставь текст своей книги..." style="min-height:180px"></textarea>
 
-      <button id="addBookButton">Добавить книгу</button>
-    </div>
+<button onclick="addBook()">Добавить книгу</button>
+<p id="saveMessage" class="small"></p>
+</div>
 
-    <h3>Мои книги</h3>
-    <div id="authorBookList"></div>
-    <div id="chapterManager" class="hidden"></div>
-  </section>
+<h3>Мои книги</h3>
+<div id="authorBooks" class="books"></div>
+</section>
+
+<section id="reader" class="reader hidden">
+<button class="secondary" onclick="showLibrary()">← К библиотеке</button>
+<div id="readerContent"></div>
+</section>
 </main>
 
 <script>
-// ВРЕМЕННЫЙ ДЕМОНСТРАЦИОННЫЙ КОД.
-// Он виден в исходном коде сайта. Не используй здесь настоящий пароль.
 const AUTHOR_CODE = "MOI-KOD-123";
 
-const BOOKS_KEY = "myLibraryBooks";
-const FAV_KEY = "myLibraryFavorites";
-const THEME_KEY = "myLibraryTheme";
+let books = JSON.parse(localStorage.getItem("myLibraryBooks") || "[]");
+let selectedCover = "";
 
-const initialBooks = [
-  {
-    id:"book1",
-    title:"Тайна старого дома",
-    description:"История, в которой скрывается много загадок.",
-    cover:"Тайна старого дома",
-    coverImage:"",
-    hidden:false,
-    chapters:[
-      {id:"ch1",text:"Это пример первой главы. Здесь будет твой текст.",published:true},
-      {id:"ch2",text:"Это пример второй главы. Продолжение истории.",published:true}
-    ]
-  },
-  {
-    id:"book2",
-    title:"Дорога к мечте",
-    description:"История о приключениях и новых открытиях.",
-    cover:"Дорога к мечте",
-    coverImage:"",
-    hidden:false,
-    chapters:[
-      {id:"ch3",text:"Это пример первой главы второй книги.",published:true}
-    ]
-  }
-];
-
-let books;
-try {
-  const saved = localStorage.getItem(BOOKS_KEY);
-  books = saved ? JSON.parse(saved) : initialBooks;
-  if (!Array.isArray(books)) books = initialBooks;
-} catch {
-  books = initialBooks;
-}
-
-let favorites = [];
-try {
-  favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-  if (!Array.isArray(favorites)) favorites = [];
-} catch { favorites = []; }
-
-let selectedBookId = null;
-let editingChapterId = null;
-let showingFavorites = false;
-let selectedCoverData = "";
-
-function saveBooks() {
-  try {
-    localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+function saveBooks(){
+  try{
+    localStorage.setItem("myLibraryBooks",JSON.stringify(books));
     return true;
-  } catch {
-    alert("Не удалось сохранить данные. Возможно, фотография слишком большая. Попробуй выбрать фотографию меньшего размера.");
+  }catch(e){
+    alert("Не удалось сохранить книгу. Возможно, фотография слишком большая. Попробуй другое изображение.");
     return false;
   }
 }
-function saveFavorites() {
-  localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-}
-function makeId() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2);
-}
-function getBook(id) {
-  return books.find(book => book.id === id);
-}
-function showScreen(id) {
-  ["roleScreen","libraryScreen","readerScreen","authorScreen"].forEach(screen => {
-    document.getElementById(screen).classList.toggle("hidden", screen !== id);
-  });
-}
-function makeElement(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
-function makeButton(text, callback, className="") {
-  const button = makeElement("button", className, text);
-  button.addEventListener("click", callback);
-  return button;
-}
 
-// Подготовка фотографии: уменьшаем размер, чтобы обложка занимала меньше места.
-function prepareImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      const image = new Image();
-
-      image.onload = () => {
-        const maxSide = 900;
-        const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-        const canvas = document.createElement("canvas");
-
-        canvas.width = Math.round(image.width * scale);
-        canvas.height = Math.round(image.height * scale);
-
-        const context = canvas.getContext("2d");
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-        resolve(canvas.toDataURL("image/jpeg", 0.75));
-      };
-
-      image.onerror = reject;
-      image.src = reader.result;
-    };
-
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
+function hideAll(){
+  ["start","login","library","author","reader"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
   });
 }
 
-// Предпросмотр выбранной фотографии
-document.getElementById("newBookCoverFile").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  const preview = document.getElementById("coverPreview");
-  const previewImage = document.getElementById("coverPreviewImage");
-
-  if (!file) {
-    selectedCoverData = "";
-    preview.classList.add("hidden");
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    alert("Пожалуйста, выбери изображение.");
-    event.target.value = "";
-    return;
-  }
-
-  try {
-    selectedCoverData = await prepareImage(file);
-    previewImage.src = selectedCoverData;
-    preview.classList.remove("hidden");
-  } catch {
-    alert("Не получилось открыть эту фотографию. Попробуй другую.");
-    selectedCoverData = "";
-    preview.classList.add("hidden");
-  }
-});
-
-// Отображение обложки
-function createCover(book, extraClass="") {
-  const cover = makeElement("div","cover " + extraClass);
-
-  if (book.coverImage) {
-    const image = makeElement("img");
-    image.src = book.coverImage;
-    image.alt = "Обложка книги " + book.title;
-    cover.append(image);
-  } else {
-    cover.textContent = book.cover || book.title;
-  }
-
-  return cover;
+function goHome(){
+  hideAll();
+  document.getElementById("start").classList.remove("hidden");
 }
 
-// Тема
-function applyTheme() {
-  const light = localStorage.getItem(THEME_KEY) === "light";
-  document.body.classList.toggle("light", light);
-  document.getElementById("themeButton").textContent = light ? "☀️" : "🌙";
+function showAuthorLogin(){
+  hideAll();
+  document.getElementById("login").classList.remove("hidden");
 }
-document.getElementById("themeButton").addEventListener("click", () => {
-  const next = document.body.classList.contains("light") ? "dark" : "light";
-  localStorage.setItem(THEME_KEY, next);
-  applyTheme();
-});
-applyTheme();
 
-// Выбор роли
-document.getElementById("readerRole").addEventListener("click", () => {
-  showingFavorites = false;
-  showScreen("libraryScreen");
-  renderLibrary();
-});
-
-document.getElementById("authorRole").addEventListener("click", () => {
-  document.getElementById("codeArea").classList.remove("hidden");
-  document.getElementById("authorCodeInput").focus();
-});
-
-function checkAuthorCode() {
-  const entered = document.getElementById("authorCodeInput").value;
-  if (entered === AUTHOR_CODE) {
-    document.getElementById("codeError").textContent = "";
-    document.getElementById("authorCodeInput").value = "";
-    showScreen("authorScreen");
+function login(){
+  if(document.getElementById("authorCode").value===AUTHOR_CODE){
+    hideAll();
+    document.getElementById("author").classList.remove("hidden");
     renderAuthorBooks();
-  } else {
-    document.getElementById("codeError").textContent = "Код не подошёл. Попробуй ещё раз.";
+  }else{
+    document.getElementById("loginError").textContent="Неверный код. Попробуй ещё раз.";
   }
 }
-document.getElementById("codeSubmit").addEventListener("click", checkAuthorCode);
-document.getElementById("authorCodeInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") checkAuthorCode();
-});
 
-document.getElementById("readerBack").addEventListener("click", () => showScreen("roleScreen"));
-document.getElementById("authorExit").addEventListener("click", () => {
-  selectedBookId = null;
-  document.getElementById("chapterManager").classList.add("hidden");
-  showScreen("roleScreen");
-});
+function showLibrary(){
+  hideAll();
+  document.getElementById("library").classList.remove("hidden");
+  renderBooks();
+}
 
-// Библиотека читателя
-function renderLibrary() {
-  const list = document.getElementById("bookList");
-  list.replaceChildren();
+document.getElementById("coverFile").addEventListener("change",function(event){
+  const file=event.target.files[0];
+  if(!file)return;
 
-  const visibleBooks = books.filter(book =>
-    !book.hidden &&
-    book.chapters.some(chapter => chapter.published) &&
-    (!showingFavorites || favorites.includes(book.id))
-  );
-
-  document.getElementById("favoritesButton").textContent =
-    showingFavorites ? "Все книги" : "♡ Избранное";
-
-  if (!visibleBooks.length) {
-    list.append(makeElement("p","muted",
-      showingFavorites ? "В избранном пока пусто." : "Пока нет опубликованных книг."));
+  if(!file.type.startsWith("image/")){
+    alert("Пожалуйста, выбери изображение.");
     return;
   }
 
-  visibleBooks.forEach(book => {
-    const card = makeElement("article","book");
-    card.append(createCover(book));
-    card.append(makeElement("h3","",book.title));
-    card.append(makeElement("p","muted",book.description || ""));
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement("canvas");
+      const max=700;
+      let w=img.width,h=img.height;
+      if(w>h && w>max){h=Math.round(h*max/w);w=max;}
+      else if(h>max){w=Math.round(w*max/h);h=max;}
+      canvas.width=w;
+      canvas.height=h;
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
+      selectedCover=canvas.toDataURL("image/jpeg",0.75);
 
-    card.append(makeButton("Читать", () => openBook(book.id)));
-    card.append(makeButton(
-      favorites.includes(book.id) ? "♥ В избранном" : "♡ В избранное",
-      () => {
-        if (favorites.includes(book.id)) {
-          favorites = favorites.filter(id => id !== book.id);
-        } else {
-          favorites.push(book.id);
-        }
-        saveFavorites();
-        renderLibrary();
-      },
-      "secondary"
-    ));
-    list.append(card);
-  });
-}
-
-document.getElementById("favoritesButton").addEventListener("click", () => {
-  showingFavorites = !showingFavorites;
-  renderLibrary();
+      const preview=document.getElementById("preview");
+      preview.src=selectedCover;
+      preview.classList.remove("hidden");
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
 });
 
-function openBook(id) {
-  const book = getBook(id);
-  if (!book) return;
+function addBook(){
+  const title=document.getElementById("bookTitle").value.trim();
+  const author=document.getElementById("bookAuthor").value.trim();
+  const description=document.getElementById("bookDescription").value.trim();
+  const content=document.getElementById("bookText").value.trim();
 
-  const content = document.getElementById("readerContent");
-  content.replaceChildren();
-
-  content.append(createCover(book,"reader-cover"));
-  content.append(makeElement("h2","",book.title));
-  content.append(makeElement("p","muted",book.description || ""));
-
-  const chapters = book.chapters.filter(chapter => chapter.published);
-  chapters.forEach((chapter,index) => {
-    const section = makeElement("section","chapter");
-    section.append(makeElement("h3","",`Глава ${index + 1}`));
-    section.append(makeElement("div","chapter-text",chapter.text));
-    content.append(section);
-  });
-
-  showScreen("readerScreen");
-}
-document.getElementById("backToLibrary").addEventListener("click", () => {
-  showScreen("libraryScreen");
-  renderLibrary();
-});
-
-// Панель автора: добавление книг
-document.getElementById("addBookButton").addEventListener("click", async () => {
-  const title = document.getElementById("newBookTitle").value.trim();
-  const description = document.getElementById("newBookDescription").value.trim();
-  const cover = document.getElementById("newBookCover").value.trim();
-
-  if (!title) {
-    alert("Введи название книги.");
+  if(!title || !author || !content){
+    alert("Заполни название, имя автора и текст книги.");
     return;
   }
 
-  const newBook = {
-    id:makeId(),
+  const book={
+    id:Date.now(),
     title,
+    author,
     description,
-    cover:cover || title,
-    coverImage:selectedCoverData,
-    hidden:false,
-    chapters:[]
+    content,
+    coverImage:selectedCover
   };
 
-  books.push(newBook);
-
-  if (!saveBooks()) {
-    books = books.filter(book => book.id !== newBook.id);
+  books.push(book);
+  if(!saveBooks()){
+    books.pop();
     return;
   }
 
-  document.getElementById("newBookTitle").value = "";
-  document.getElementById("newBookDescription").value = "";
-  document.getElementById("newBookCover").value = "";
-  document.getElementById("newBookCoverFile").value = "";
-  document.getElementById("coverPreview").classList.add("hidden");
-  selectedCoverData = "";
+  document.getElementById("bookTitle").value="";
+  document.getElementById("bookAuthor").value="";
+  document.getElementById("bookDescription").value="";
+  document.getElementById("bookText").value="";
+  document.getElementById("coverFile").value="";
+  document.getElementById("preview").classList.add("hidden");
+  selectedCover="";
 
+  document.getElementById("saveMessage").textContent="Книга добавлена!";
   renderAuthorBooks();
-  alert("Книга добавлена!");
-});
+}
 
-function renderAuthorBooks() {
-  const list = document.getElementById("authorBookList");
-  list.replaceChildren();
+function createBookCard(book,authorMode=false){
+  const card=document.createElement("div");
+  card.className="book";
 
-  if (!books.length) {
-    list.append(makeElement("p","muted","Ты ещё не добавила книги."));
-    return;
+  const cover=document.createElement("div");
+  cover.className="cover";
+
+  if(book.coverImage){
+    const img=document.createElement("img");
+    img.src=book.coverImage;
+    img.alt="Обложка книги";
+    cover.appendChild(img);
+  }else{
+    cover.textContent="📖 Обложка";
   }
 
-  books.forEach(book => {
-    const card = makeElement("div","panel");
-    card.append(createCover(book));
-    card.append(makeElement("h3","",book.title));
-    card.append(makeElement("p","muted",book.description || "Без описания"));
-    card.append(makeElement("p","small",book.hidden ? "Скрыта от читателей" : "Видна читателям"));
+  const title=document.createElement("h3");
+  title.textContent=book.title;
 
-    card.append(makeButton("Управлять главами", () => manageChapters(book.id)));
-    card.append(makeButton(
-      book.hidden ? "Показать книгу" : "Скрыть книгу",
-      () => {
-        book.hidden = !book.hidden;
+  const name=document.createElement("p");
+  name.className="small";
+  name.textContent="Автор: "+book.author;
+
+  card.append(cover,title,name);
+
+  if(authorMode){
+    const del=document.createElement("button");
+    del.textContent="Удалить";
+    del.onclick=()=>{
+      if(confirm("Удалить эту книгу?")){
+        books=books.filter(b=>b.id!==book.id);
         saveBooks();
         renderAuthorBooks();
-      },
-      "secondary"
-    ));
-    card.append(makeButton("Удалить книгу", () => {
-      if (confirm(`Точно удалить книгу «${book.title}» и все её главы?`)) {
-        books = books.filter(item => item.id !== book.id);
-        if (selectedBookId === book.id) {
-          selectedBookId = null;
-          document.getElementById("chapterManager").classList.add("hidden");
-        }
-        favorites = favorites.filter(id => id !== book.id);
-        saveBooks();
-        saveFavorites();
-        renderAuthorBooks();
       }
-    }, "danger"));
-
-    list.append(card);
-  });
-}
-
-// Панель автора: главы
-function manageChapters(bookId) {
-  selectedBookId = bookId;
-  editingChapterId = null;
-  renderChapterManager();
-}
-
-function renderChapterManager() {
-  const book = getBook(selectedBookId);
-  const manager = document.getElementById("chapterManager");
-  manager.replaceChildren();
-  manager.classList.remove("hidden");
-  if (!book) return;
-
-  manager.append(makeElement("h3","",`Главы: ${book.title}`));
-
-  const chapterList = makeElement("div","");
-  book.chapters.forEach((chapter,index) => {
-    const card = makeElement("div","chapter");
-    card.append(makeElement("strong","",`Глава ${index + 1}`));
-    card.append(makeElement("p","muted small",
-      chapter.published ? "Опубликована" : "Черновик"));
-    card.append(makeButton("Редактировать", () => {
-      editingChapterId = chapter.id;
-      renderChapterManager();
-    }));
-    card.append(makeButton("Удалить главу", () => {
-      if (confirm(`Удалить главу ${index + 1}?`)) {
-        book.chapters = book.chapters.filter(item => item.id !== chapter.id);
-        editingChapterId = null;
-        saveBooks();
-        renderChapterManager();
-      }
-    }, "danger"));
-    chapterList.append(card);
-  });
-  manager.append(chapterList);
-
-  const editing = book.chapters.find(chapter => chapter.id === editingChapterId);
-  manager.append(makeElement("h3","",editing ? "Редактировать главу" : "Добавить главу"));
-
-  const textarea = makeElement("textarea");
-  textarea.id = "chapterTextInput";
-  textarea.placeholder = "Напиши текст главы здесь...";
-  textarea.value = editing ? editing.text : "";
-  manager.append(textarea);
-
-  manager.append(makeButton("Сохранить как черновик", () => saveChapter(false)));
-  manager.append(makeButton("Опубликовать", () => saveChapter(true)));
-
-  if (editing) {
-    manager.append(makeButton("Отменить редактирование", () => {
-      editingChapterId = null;
-      renderChapterManager();
-    }, "secondary"));
-  }
-}
-
-function saveChapter(published) {
-  const book = getBook(selectedBookId);
-  const textarea = document.getElementById("chapterTextInput");
-  const text = textarea.value.trim();
-
-  if (!text) {
-    alert("Сначала напиши текст главы.");
-    return;
+    };
+    card.appendChild(del);
+  }else{
+    card.onclick=()=>openBook(book.id);
   }
 
-  if (editingChapterId) {
-    const chapter = book.chapters.find(item => item.id === editingChapterId);
-    if (chapter) {
-      chapter.text = text;
-      chapter.published = published;
-    }
-  } else {
-    book.chapters.push({
-      id:makeId(),
-      text,
-      published
-    });
-  }
-
-  editingChapterId = null;
-  if (saveBooks()) renderChapterManager();
+  return card;
 }
 
-saveBooks();
-showScreen("roleScreen");
+function renderBooks(){
+  const list=document.getElementById("bookList");
+  list.innerHTML="";
+  document.getElementById("emptyMessage").textContent=books.length?"":"Пока здесь нет книг.";
+  books.forEach(book=>list.appendChild(createBookCard(book)));
+}
+
+function renderAuthorBooks(){
+  const list=document.getElementById("authorBooks");
+  list.innerHTML="";
+  books.forEach(book=>list.appendChild(createBookCard(book,true)));
+}
+
+function openBook(id){
+  const book=books.find(b=>b.id===id);
+  if(!book)return;
+
+  hideAll();
+  document.getElementById("reader").classList.remove("hidden");
+
+  const area=document.getElementById("readerContent");
+  area.innerHTML="";
+
+  const title=document.createElement("h2");
+  title.textContent=book.title;
+  area.appendChild(title);
+
+  const author=document.createElement("p");
+  author.className="small";
+  author.textContent="Автор: "+book.author;
+  area.appendChild(author);
+
+  if(book.coverImage){
+    const img=document.createElement("img");
+    img.src=book.coverImage;
+    img.alt="Обложка книги";
+    area.appendChild(img);
+  }
+
+  const description=document.createElement("p");
+  description.textContent=book.description;
+  area.appendChild(description);
+
+  const text=document.createElement("div");
+  text.className="chapter";
+  text.textContent=book.content;
+  area.appendChild(text);
+}
 </script>
 </body>
 </html>
