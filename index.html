@@ -2,101 +2,376 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Моя библиотека ♡</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#17141d;color:#f8eaf2;font-family:Georgia,serif}
-header{text-align:center;padding:35px 15px;background:linear-gradient(140deg,#38243d,#191522)}
-header h1{font-size:30px;font-weight:normal}
-header p{color:#c9a9bd}
-nav{display:flex;justify-content:center;gap:12px;padding:15px}
-button{border:0;border-radius:25px;padding:12px 20px;background:#dba7c2;color:#271827;font-size:15px;cursor:pointer}
-button.active{background:#f4c9df}
-main{max-width:850px;margin:auto;padding:15px}
-#books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:#28212f;border-radius:15px;overflow:hidden;cursor:pointer}
-.cover{height:210px;background:linear-gradient(145deg,#625078,#211b35);display:flex;align-items:center;justify-content:center;font-size:55px}
-.card h3{padding:0 12px;font-weight:normal}
-.card p{padding:0 12px;color:#c5aabd;font-size:13px}
-.heart{float:right;color:#f3a9cc;font-size:23px;margin:10px}
-#reader{display:none;background:#f5e9e5;color:#382b32;border-radius:14px;padding:24px;line-height:1.85}
-#reader h2{text-align:center;font-weight:normal}
-#reader h3{text-align:center;margin-top:35px}
-.chapter{white-space:pre-wrap;margin-bottom:45px}
-#back{margin-bottom:20px}
-footer{text-align:center;color:#927c91;padding:35px}
-@media(max-width:480px){.cover{height:160px}header h1{font-size:25px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя библиотека</title>
+  <style>
+    :root {
+      --bg: #211522;
+      --card: #35243a;
+      --text: #fff3fa;
+      --muted: #cbb8cc;
+      --accent: #f08abb;
+      --button-text: #241526;
+      --border: #553b59;
+    }
+
+    body.light {
+      --bg: #fff5fa;
+      --card: #ffffff;
+      --text: #38243a;
+      --muted: #806b80;
+      --accent: #d34f91;
+      --button-text: #ffffff;
+      --border: #f0d7e5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      padding: 22px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: 27px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .theme-button {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 12px 16px 50px;
+    }
+
+    .section-title {
+      margin: 18px 0;
+      font-size: 21px;
+    }
+
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 16px;
+    }
+
+    .book {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .book:hover {
+      transform: translateY(-3px);
+    }
+
+    .cover {
+      height: 185px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #6d3c70, #d77da9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: white;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .book h3 {
+      font-size: 16px;
+      margin: 12px 0 6px;
+    }
+
+    .book p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .favorite {
+      margin-top: 10px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 22px;
+      cursor: pointer;
+      padding: 3px;
+    }
+
+    .reader {
+      display: none;
+    }
+
+    .reader-top {
+      position: relative;
+      padding: 12px 55px 12px 0;
+    }
+
+    .back-button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .reader h2 {
+      font-size: 25px;
+      margin-top: 22px;
+    }
+
+    .description {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .chapter {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .chapter h3 {
+      color: var(--accent);
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    .chapter p {
+      font-size: 16px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 420px) {
+      .cover {
+        height: 155px;
+      }
+
+      .chapter {
+        padding: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>Моя библиотека ♡</h1>
-<p>Истории, в которые хочется возвращаться</p>
-</header>
-<nav>
-<button class="active" onclick="showAll()">Все книги</button>
-<button onclick="showFavorites()">Избранное ♡</button>
-</nav>
-<main>
-<section id="books"></section>
-<section id="reader">
-<button id="back" onclick="goBack()">← Назад</button>
-<h2 id="bookTitle"></h2>
-<div id="chapters"></div>
-</section>
-</main>
-<footer>Моя библиотека ♡</footer>
-<script>
-const library=[
-{
-id:1,title:"Когда звёзды молчат",cover:"🌙",
-description:"История, которая только начинается...",
-chapters:[
-"Здесь будет текст твоей первой главы.",
-"Здесь будет текст твоей второй главы."
-]
-},
-{
-id:2,title:"Второй шанс",cover:"🌸",
-description:"Иногда судьба даёт ещё одну возможность...",
-chapters:[
-"Здесь будет текст первой главы."
-]
-}
-];
-let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
-function render(list){
-document.getElementById("reader").style.display="none";
-document.getElementById("books").style.display="grid";
-document.getElementById("books").innerHTML=list.map(b=>`
-<div class="card" onclick="openBook(${b.id})">
-<div class="cover">${b.cover}</div>
-<span class="heart" onclick="event.stopPropagation();toggleFavorite(${b.id})">${favorites.includes(b.id)?"♥":"♡"}</span>
-<h3>${b.title}</h3>
-<p>${b.description}</p>
-<p>📖 ${b.chapters.length} глав</p>
-</div>`).join("");
-}
-function showAll(){render(library)}
-function showFavorites(){render(library.filter(b=>favorites.includes(b.id)))}
-function toggleFavorite(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-localStorage.setItem("favorites",JSON.stringify(favorites));
-showAll();
-}
-function openBook(id){
-let b=library.find(x=>x.id===id);
-document.getElementById("books").style.display="none";
-document.getElementById("reader").style.display="block";
-document.getElementById("bookTitle").textContent=b.title;
-document.getElementById("chapters").innerHTML=b.chapters.map((t,i)=>`
-<div class="chapter"><h3>Глава ${i+1}</h3><p>${t}</p></div>`).join("");
-window.scrollTo(0,0);
-}
-function goBack(){showAll();window.scrollTo(0,0)}
-showAll();
-</script>
+
+  <header id="libraryHeader">
+    <button class="theme-button" onclick="toggleTheme()" aria-label="Сменить тему">🌙</button>
+    <h1>Моя библиотека</h1>
+    <div class="subtitle">Истории, в которые хочется возвращаться</div>
+  </header>
+
+  <main>
+    <section id="library">
+      <h2 class="section-title">Все книги</h2>
+      <div class="books" id="books"></div>
+
+      <h2 class="section-title">Избранное ♥</h2>
+      <div class="books" id="favorites"></div>
+    </section>
+
+    <section class="reader" id="reader">
+      <div class="reader-top">
+        <button class="theme-button" onclick="toggleTheme()" aria-label="Сменить тему">🌙</button>
+        <button class="back-button" onclick="showLibrary()">← К библиотеке</button>
+      </div>
+      <div id="readingContent"></div>
+    </section>
+  </main>
+
+  <script>
+    const books = [
+      {
+        id: 1,
+        title: "Когда звёзды молчат",
+        description: "История о тайнах, чувствах и случайных встречах.",
+        chapters: [
+          "Вечер медленно опускался на город. На небе появлялись первые звёзды, а улицы постепенно пустели. Она остановилась у окна и задумалась о том, что изменится завтра.",
+          "На следующий день всё началось совершенно неожиданно. Обычная прогулка привела её туда, куда она раньше никогда не решалась зайти."
+        ]
+      },
+      {
+        id: 2,
+        title: "Второй шанс",
+        description: "Иногда одна встреча может изменить целую жизнь.",
+        chapters: [
+          "Она давно решила, что прошлое должно остаться в прошлом. Но однажды утром на телефоне появилось сообщение, которого она совсем не ожидала.",
+          "Несколько минут она смотрела на экран, пытаясь подобрать ответ. Иногда самые простые слова оказываются самыми трудными."
+        ]
+      }
+    ];
+
+    let favoriteIds = JSON.parse(localStorage.getItem("favorites") || "[]");
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("light", theme === "light");
+
+      document.querySelectorAll(".theme-button").forEach(button => {
+        button.textContent = theme === "light" ? "☀️" : "🌙";
+      });
+
+      localStorage.setItem("libraryTheme", theme);
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains("light");
+      applyTheme(isLight ? "dark" : "light");
+    }
+
+    function renderBooks() {
+      const booksContainer = document.getElementById("books");
+      const favoritesContainer = document.getElementById("favorites");
+
+      booksContainer.innerHTML = "";
+      favoritesContainer.innerHTML = "";
+
+      books.forEach(book => {
+        const card = document.createElement("article");
+        card.className = "book";
+
+        const cover = document.createElement("div");
+        cover.className = "cover";
+        cover.textContent = book.title;
+        cover.onclick = () => openBook(book.id);
+
+        const title = document.createElement("h3");
+        title.textContent = book.title;
+        title.onclick = () => openBook(book.id);
+
+        const description = document.createElement("p");
+        description.textContent = book.description;
+
+        const favorite = document.createElement("button");
+        favorite.className = "favorite";
+        favorite.textContent = favoriteIds.includes(book.id) ? "♥" : "♡";
+        favorite.setAttribute("aria-label", "Добавить в избранное");
+        favorite.onclick = event => {
+          event.stopPropagation();
+          toggleFavorite(book.id);
+        };
+
+        card.append(cover, title, description, favorite);
+        booksContainer.appendChild(card);
+
+        if (favoriteIds.includes(book.id)) {
+          const favoriteCard = card.cloneNode(true);
+          favoriteCard.querySelector(".cover").onclick = () => openBook(book.id);
+          favoriteCard.querySelector("h3").onclick = () => openBook(book.id);
+          favoriteCard.querySelector(".favorite").onclick = event => {
+            event.stopPropagation();
+            toggleFavorite(book.id);
+          };
+          favoritesContainer.appendChild(favoriteCard);
+        }
+      });
+
+      if (!favoritesContainer.children.length) {
+        favoritesContainer.innerHTML =
+          '<p class="subtitle">Здесь пока нет избранных книг.</p>';
+      }
+    }
+
+    function toggleFavorite(id) {
+      if (favoriteIds.includes(id)) {
+        favoriteIds = favoriteIds.filter(item => item !== id);
+      } else {
+        favoriteIds.push(id);
+      }
+
+      localStorage.setItem("favorites", JSON.stringify(favoriteIds));
+      renderBooks();
+    }
+
+    function openBook(id) {
+      const book = books.find(item => item.id === id);
+      if (!book) return;
+
+      document.getElementById("library").style.display = "none";
+      document.getElementById("libraryHeader").style.display = "none";
+      document.getElementById("reader").style.display = "block";
+
+      const content = document.getElementById("readingContent");
+      content.innerHTML = "";
+
+      const title = document.createElement("h2");
+      title.textContent = book.title;
+
+      const description = document.createElement("p");
+      description.className = "description";
+      description.textContent = book.description;
+
+      content.append(title, description);
+
+      book.chapters.forEach((text, index) => {
+        const chapter = document.createElement("article");
+        chapter.className = "chapter";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Глава " + (index + 1);
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+
+        chapter.append(heading, paragraph);
+        content.appendChild(chapter);
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    function showLibrary() {
+      document.getElementById("reader").style.display = "none";
+      document.getElementById("library").style.display = "block";
+      document.getElementById("libraryHeader").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    applyTheme(localStorage.getItem("libraryTheme") || "dark");
+    renderBooks();
+  </script>
 </body>
 </html>
