@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя библиотека ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17141d;color:#f8eaf2;font-family:Georgia,serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(140deg,#38243d,#191522)}
+header h1{font-size:30px;font-weight:normal}
+header p{color:#c9a9bd}
+nav{display:flex;justify-content:center;gap:12px;padding:15px}
+button{border:0;border-radius:25px;padding:12px 20px;background:#dba7c2;color:#271827;font-size:15px;cursor:pointer}
+button.active{background:#f4c9df}
+main{max-width:850px;margin:auto;padding:15px}
+#books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#28212f;border-radius:15px;overflow:hidden;cursor:pointer}
+.cover{height:210px;background:linear-gradient(145deg,#625078,#211b35);display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{padding:0 12px;font-weight:normal}
+.card p{padding:0 12px;color:#c5aabd;font-size:13px}
+.heart{float:right;color:#f3a9cc;font-size:23px;margin:10px}
+#reader{display:none;background:#f5e9e5;color:#382b32;border-radius:14px;padding:24px;line-height:1.85}
+#reader h2{text-align:center;font-weight:normal}
+#reader h3{text-align:center;margin-top:35px}
+.chapter{white-space:pre-wrap;margin-bottom:45px}
+#back{margin-bottom:20px}
+footer{text-align:center;color:#927c91;padding:35px}
+@media(max-width:480px){.cover{height:160px}header h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Моя библиотека ♡</h1>
+<p>Истории, в которые хочется возвращаться</p>
+</header>
+<nav>
+<button class="active" onclick="showAll()">Все книги</button>
+<button onclick="showFavorites()">Избранное ♡</button>
+</nav>
+<main>
+<section id="books"></section>
+<section id="reader">
+<button id="back" onclick="goBack()">← Назад</button>
+<h2 id="bookTitle"></h2>
+<div id="chapters"></div>
+</section>
+</main>
+<footer>Моя библиотека ♡</footer>
+<script>
+const library=[
+{
+id:1,title:"Когда звёзды молчат",cover:"🌙",
+description:"История, которая только начинается...",
+chapters:[
+"Здесь будет текст твоей первой главы.",
+"Здесь будет текст твоей второй главы."
+]
+},
+{
+id:2,title:"Второй шанс",cover:"🌸",
+description:"Иногда судьба даёт ещё одну возможность...",
+chapters:[
+"Здесь будет текст первой главы."
+]
+}
+];
+let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
+function render(list){
+document.getElementById("reader").style.display="none";
+document.getElementById("books").style.display="grid";
+document.getElementById("books").innerHTML=list.map(b=>`
+<div class="card" onclick="openBook(${b.id})">
+<div class="cover">${b.cover}</div>
+<span class="heart" onclick="event.stopPropagation();toggleFavorite(${b.id})">${favorites.includes(b.id)?"♥":"♡"}</span>
+<h3>${b.title}</h3>
+<p>${b.description}</p>
+<p>📖 ${b.chapters.length} глав</p>
+</div>`).join("");
+}
+function showAll(){render(library)}
+function showFavorites(){render(library.filter(b=>favorites.includes(b.id)))}
+function toggleFavorite(id){
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+localStorage.setItem("favorites",JSON.stringify(favorites));
+showAll();
+}
+function openBook(id){
+let b=library.find(x=>x.id===id);
+document.getElementById("books").style.display="none";
+document.getElementById("reader").style.display="block";
+document.getElementById("bookTitle").textContent=b.title;
+document.getElementById("chapters").innerHTML=b.chapters.map((t,i)=>`
+<div class="chapter"><h3>Глава ${i+1}</h3><p>${t}</p></div>`).join("");
+window.scrollTo(0,0);
+}
+function goBack(){showAll();window.scrollTo(0,0)}
+showAll();
+</script>
+</body>
+</html>
