@@ -895,7 +895,7 @@ document.getElementById("coverFile").addEventListener("change", function(event) 
     const image = new Image();
 
     image.onload = function() {
-      const max = 700;
+      const max = 400;
       let w = image.width;
       let h = image.height;
 
@@ -912,7 +912,7 @@ document.getElementById("coverFile").addEventListener("change", function(event) 
       canvas.height = h;
       canvas.getContext("2d").drawImage(image, 0, 0, w, h);
 
-      selectedCover = canvas.toDataURL("image/jpeg", 0.75);
+      selectedCover = canvas.toDataURL("image/jpeg", 0.45);
 
       const preview = document.getElementById("coverPreview");
       preview.src = selectedCover;
